@@ -1,0 +1,158 @@
+:host {
+    display: block;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.summary .title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+}
+
+.label {
+    color: #5c5d60;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.1rem;
+}
+
+.subtle {
+    color: #6b6d70;
+}
+
+.note {
+    color: #888;
+    font-size: 0.75rem;
+}
+
+.health {
+    min-width: 220px;
+}
+
+.health-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.score {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.bar {
+    height: 8px;
+    background: #f3f2f2;
+    border-radius: 999px;
+    margin-top: 0.3rem;
+    overflow: hidden;
+}
+
+.bar-value {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+}
+
+.metric-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.04);
+}
+
+.metric {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.75rem;
+}
+
+.section {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.6rem;
+    padding: 1rem 1.25rem;
+    background: #fafaf9;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.pill {
+    background: #eef1f6;
+    border-radius: 1rem;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.75rem;
+    color: #4e5664;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.signal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem 0.75rem;
+}
+
+.status-good {
+    color: #0b6a33;
+    fill: #0b6a33;
+    background-color: #e6f4ea;
+}
+
+.status-caution {
+    color: #8a6d1d;
+    fill: #8a6d1d;
+    background-color: #fdf3e6;
+}
+
+.status-risk {
+    color: #b80606;
+    fill: #b80606;
+    background-color: #fdecea;
+}
+
+.status-neutral {
+    color: #56606b;
+    fill: #56606b;
+    background-color: #eef1f6;
+}

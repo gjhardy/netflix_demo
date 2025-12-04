@@ -1,0 +1,118 @@
+<template>
+    <lightning-card title="Account Health" icon-name="standard:service_report">
+        <div class="slds-p-around_medium">
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small">
+                    Unable to load account health details.
+                </div>
+            </template>
+
+            <div class="header slds-m-bottom_medium">
+                <div class="summary">
+                    <p class="label">Opportunity</p>
+                    <p class="title">{opportunityName}</p>
+                    <p class="subtle">Account: {accountLabel}</p>
+                    <p class="note">Demo data. Replace with Apex/service calls for production.</p>
+                </div>
+
+                <div class="health">
+                    <p class="label">Health Score</p>
+                    <div class="health-row">
+                        <span class="score {healthScoreClass}">{healthData.healthScore}</span>
+                        <lightning-icon icon-name={trendIcon} size="xx-small" class={trendClass}></lightning-icon>
+                        <span class={trendClass}>{healthData.trend}</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-value {healthScoreClass}" style={healthBarStyle}></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics slds-m-bottom_medium">
+                <div class="metric-card">
+                    <p class="label">Potential to Buy</p>
+                    <p class="metric {potentialClass}">{healthData.potentialToBuy}</p>
+                </div>
+                <div class="metric-card">
+                    <p class="label">Upsell Readiness</p>
+                    <p class="metric {upsellClass}">{healthData.upsellPotential}</p>
+                </div>
+                <div class="metric-card">
+                    <p class="label">Open Cases</p>
+                    <p class="metric {openCasesClass}">{healthData.openCases}</p>
+                </div>
+                <div class="metric-card">
+                    <p class="label">Escalated Cases</p>
+                    <p class="metric {escalatedCasesClass}">{healthData.escalatedCases}</p>
+                </div>
+            </div>
+
+            <div class="sections slds-m-bottom_medium">
+                <div class="section">
+                    <div class="section-header">
+                        <p class="section-title">Marketing Engagement</p>
+                        <span class="pill">{engagedContactsLabel}</span>
+                    </div>
+                    <p class="subtle slds-m-bottom_small">Last touch: {lastTouch}</p>
+                    <ul class="list">
+                        <template for:each={marketingInteractions} for:item="interaction">
+                            <li key={interaction} class="list-item">
+                                <lightning-icon icon-name="utility:success" size="xx-small" class="status-good"></lightning-icon>
+                                <span>{interaction}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <p class="section-title">Customer Signals</p>
+                        <span class="pill">Snapshot</span>
+                    </div>
+                    <div class="signal-grid">
+                        <div>
+                            <p class="label">Product Adoption</p>
+                            <p class="metric {adoptionClass}">{healthData.productAdoption}%</p>
+                        </div>
+                        <div>
+                            <p class="label">NPS</p>
+                            <p class="metric {npsClass}">{healthData.nps}</p>
+                        </div>
+                        <div>
+                            <p class="label">CSAT</p>
+                            <p class="metric {csatClass}">{healthData.csat}</p>
+                        </div>
+                        <div>
+                            <p class="label">Renewal Risk</p>
+                            <p class="metric {renewalClass}">{healthData.renewalRisk}</p>
+                        </div>
+                    </div>
+                    <p class="subtle slds-m-top_small">Expansion Signals</p>
+                    <ul class="list">
+                        <template for:each={expansionSignals} for:item="signal">
+                            <li key={signal} class="list-item">
+                                <lightning-icon icon-name="utility:trend" size="xx-small" class="status-caution"></lightning-icon>
+                                <span>{signal}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <p class="section-title">Next Best Actions</p>
+                    <span class="pill">Sales + CS</span>
+                </div>
+                <ul class="list">
+                    <template for:each={nextActions} for:item="action">
+                        <li key={action} class="list-item">
+                            <lightning-icon icon-name="utility:task" size="xx-small" class="status-good"></lightning-icon>
+                            <span>{action}</span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </div>
+    </lightning-card>
+</template>
