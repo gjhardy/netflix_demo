@@ -1,62 +1,72 @@
 <template>
-    <div class="hero-wrapper">
-        <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-container_x-large slds-container_center slds-p-around_large">
-            
-            <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12 slds-p-right_large slds-p-vertical_large">
-                <h1 class="hero-title slds-m-bottom_medium">
-                    Want Their Attention Too?
-                </h1>
-                <p class="hero-caption slds-m-bottom_large">
-                    Get in touch and discover how Netflix Ads connects your brand with the world’s most engaged viewers, or check our FAQs for answers to common questions—we might already have what you’re looking for.
-                </p>
-                <button class="slds-button slds-button_brand custom-button">
-                    Learn More
-                </button>
-            </div>
-
-            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-12">
-                </div>
-
-            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
-                <div class="form-card slds-p-around_large">
-                    <h2 class="slds-text-heading_medium slds-m-bottom_medium slds-text-align_center">Contact Sales</h2>
-                    
-                    <div class="slds-grid slds-gutters">
-                        <div class="slds-col slds-size_1-of-2">
-                            <lightning-input label="First Name" class="slds-m-bottom_small"></lightning-input>
-                        </div>
-                        <div class="slds-col slds-size_1-of-2">
-                            <lightning-input label="Last Name" class="slds-m-bottom_small"></lightning-input>
-                        </div>
-                    </div>
-
-                    <lightning-input type="email" label="Email" class="slds-m-bottom_small"></lightning-input>
-                    
-                    <lightning-input label="Title" class="slds-m-bottom_small"></lightning-input>
-
-                    <div class="slds-grid slds-gutters">
-                        <div class="slds-col slds-size_1-of-2">
-                            <lightning-input label="Advertiser Name" placeholder="N/A" class="slds-m-bottom_small"></lightning-input>
-                        </div>
-                        <div class="slds-col slds-size_1-of-2">
-                            <lightning-input label="Agency Name" placeholder="N/A" class="slds-m-bottom_small"></lightning-input>
-                        </div>
-                    </div>
-
-                    <lightning-combobox
-                        name="inquiry"
-                        label="Inquiry Type"
-                        placeholder="Select an Option"
-                        options={inquiryOptions}
-                        class="slds-m-bottom_large">
-                    </lightning-combobox>
-
-                    <button class="slds-button slds-button_neutral slds-button_stretch">
-                        Submit
-                    </button>
-                </div>
-            </div>
-
+    <div class="netflix-hero-wrapper">
+        
+        <div class="hero-content-left">
+            <h1 class="slds-text-heading_large slds-text-title_bold slds-m-bottom_medium">
+                {myTitle}
+            </h1>
+            <p class="slds-text-heading_small slds-text-color_inverse-weak">
+                Get in touch and discover how Netflix Ads connects your brand 
+                with the world’s most engaged viewers, or check our FAQs for 
+                answers to common questions—we might already have what you’re looking for.
+            </p>
         </div>
+
+        <div class="hero-form-right">
+            <div class="netflix-form-card">
+                
+                <div class="slds-grid slds-gutters slds-wrap">
+                    
+                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                        <lightning-input label="First Name" placeholder="Jane"></lightning-input>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                        <lightning-input label="Last Name" placeholder="Doe"></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                        <lightning-input type="email" label="Business Email" placeholder="jane@company.com"></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                        <lightning-input label="Title" placeholder="e.g. Director of Marketing"></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                        <label class="slds-form-element__label slds-m-bottom_none">Advertiser Name</label>
+                        <p class="slds-form-element__help slds-m-bottom_xx-small" style="font-size: 0.75rem; color: #555;">
+                            If not relevant please write N/A
+                        </p>
+                        <lightning-input variant="label-hidden" label="Advertiser Name" placeholder="Advertiser Name"></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                        <label class="slds-form-element__label slds-m-bottom_none">Agency Name</label>
+                        <p class="slds-form-element__help slds-m-bottom_xx-small" style="font-size: 0.75rem; color: #555;">
+                            If not relevant please write N/A
+                        </p>
+                        <lightning-input variant="label-hidden" label="Agency Name" placeholder="Agency Name"></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
+                        <lightning-combobox
+                            name="inquiry"
+                            label="Inquiry Type"
+                            value={value}
+                            placeholder="Select an Option"
+                            options={inquiryOptions}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_center">
+                        <lightning-button variant="brand" label="Submit Inquiry" class="slds-button_stretch"></lightning-button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </div>
 </template>

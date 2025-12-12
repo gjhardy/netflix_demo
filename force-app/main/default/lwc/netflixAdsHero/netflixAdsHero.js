@@ -1,6 +1,9 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 
 export default class NetflixAdsHero extends LightningElement {
+
+    // 1. Add the @api property here to match your XML
+    @api myTitle;
 
     get inquiryOptions() {
         return [

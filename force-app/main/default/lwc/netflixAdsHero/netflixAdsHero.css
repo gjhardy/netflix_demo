@@ -1,69 +1,54 @@
-/* Container forces full width background */
-.hero-wrapper {
-    background-color: #000000;
-    width: 100%;
-    min-height: 600px;
+/* 1. The Main Grid Wrapper */
+.netflix-hero-wrapper {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-wrap: wrap;       /* Allows stacking on mobile screens */
+    align-items: flex-start; /* Aligns tops of both boxes */
+    justify-content: center; /* Centers everything on the page */
+    gap: 4rem;             /* Large gap between text and form */
+    padding: 3rem 1rem;    /* Top/Bottom padding */
+    max-width: 1200px;     /* Prevents it from getting too wide */
+    margin: 0 auto;        /* Center the wrapper itself */
 }
 
-/* Typography Overrides */
-.hero-title {
-    color: #ffffff;
-    font-size: 3rem; /* Large Impactful Title */
-    font-weight: 700;
-    line-height: 1.1;
+/* 2. Left Side: Text Styling */
+.hero-content-left {
+    flex: 1 1 400px;       /* Takes up space, min-width 400px */
+    color: #ffffff;        /* Forces text to be white */
+    margin-top: 1rem;      /* Slight offset to align with form inputs */
 }
 
-.hero-caption {
-    color: #f5f5f5; /* Slightly off-white for readability */
-    font-size: 1.1rem;
-    line-height: 1.5;
+/* Update the Title */
+.hero-content-left h1 {
+    font-family: 'Bebas Neue', sans-serif; /* The "Netflix" Headline Look */
+    font-size: 4rem; 
+    letter-spacing: 1px;
+    font-weight: 400; /* Bebas only has one weight */
+    color: #ffffff !important;
 }
 
-/* Button Customization - Netflix Red style */
-.custom-button {
-    background-color: #e50914; /* Netflix Red */
-    border-color: #e50914;
-    color: white;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    font-weight: bold;
+/* Update the Body/Caption */
+.hero-content-left p {
+    font-family: 'Inter', sans-serif; /* Clean, modern look */
+    font-weight: 300;
+    color: #ffffff !important;
 }
 
-.custom-button:hover {
-    background-color: #f40612; /* Lighter red on hover */
+/* 3. Right Side: The White Form Card */
+.hero-form-right {
+    flex: 1 1 450px;       /* Form takes slightly more width priority */
+    max-width: 550px;      /* But don't let it get huge */
 }
 
-/* The Form Card */
-.form-card {
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+.netflix-form-card {
+    background-color: #ffffff; /* White Card */
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Strong shadow for depth */
+    color: #000000;
 }
 
-/* Mobile Responsiveness fixes */
-@media (max-width: 1024px) {
-    .hero-wrapper {
-        padding: 2rem 0;
-    }
-    .hero-title {
-        font-size: 2rem;
-        text-align: center;
-    }
-    .hero-caption {
-        text-align: center;
-    }
-    /* Center button on mobile */
-    .slds-col {
-        display: flex;
-        flex-direction: column;
-        align-items: center; 
-    }
-    /* Reset alignment for the form container */
-    .form-card {
-        margin-top: 2rem;
-        align-items: stretch;
-    }
+/* 4. Input Contrast Safety */
+lightning-input, lightning-combobox, lightning-textarea {
+    --slds-c-input-color-background: #ffffff;
+    --slds-c-input-text-color: #000000;
 }
